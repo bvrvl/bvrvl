@@ -230,7 +230,8 @@ async function loadFeed() {
     renderFeed();
     const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (target?.classList.contains('feed-post')) target.scrollIntoView();
-  } catch {
+  } catch (error) {
+    console.error('Smiles feed could not load:', error);
     const message = element('p', 'feed-message', 'The collection couldn’t load. ');
     const retry = element('button', '', 'Try again');
     retry.type = 'button'; retry.addEventListener('click', loadFeed);
