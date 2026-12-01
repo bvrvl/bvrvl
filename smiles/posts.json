@@ -2,6 +2,25 @@
   "version": 1,
   "posts": [
     {
+      "id": "post-tundikhel-data-center",
+      "category": "tweet",
+      "addedAt": "2026-12-01T18:18:13.947Z",
+      "text": "Tundikhel has so much free space it has to be redesigned into a data center\n\nand all of Rautahat.\n\neveryone and everything that is in Rautahat will be moved to Mahottari.",
+      "note": "",
+      "source": {
+        "name": "call person khair",
+        "handle": "",
+        "url": ""
+      },
+      "media": [
+        {
+          "type": "image",
+          "src": "/smiles/media/272e4873c882391a612c.png",
+          "alt": "Screenshot of a two-post thread by call person khair about turning Tundikhel into a data center and moving everything in Rautahat to Mahottari."
+        }
+      ]
+    },
+    {
       "id": "tweet-2125069531395788992",
       "category": "tweet",
       "addedAt": "2026-12-01T17:30:00Z",
