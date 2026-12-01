@@ -94,7 +94,7 @@ async function publish() {
   if (!git(['diff', '--cached', '--name-only'])) { console.log('No new posts to publish.'); return; }
   git(['commit', '-m', 'smiles: update the good bits'], false);
   git(['push', 'origin', 'main'], false);
-  console.log('Pushed to GitHub. Check deployment at https://www.bvrvl.com/smiles/');
+  console.log('Pushed to GitHub. Check deployment at https://bvrvl.com/smiles/');
 }
 
 async function add(values) {

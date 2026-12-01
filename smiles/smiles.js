@@ -110,7 +110,7 @@ function makeReplies(post) {
   form.append(label, textarea, title, body, controls);
   form.addEventListener('submit', (event) => {
     if (!textarea.value.trim()) { event.preventDefault(); textarea.focus(); return; }
-    body.value = `<!-- smiles-reply:${post.id} -->\n\n${textarea.value.trim()}\n\n<!-- /smiles-reply -->\n\n[Back to this post](https://www.bvrvl.com/smiles/#${post.id})`;
+    body.value = `<!-- smiles-reply:${post.id} -->\n\n${textarea.value.trim()}\n\n<!-- /smiles-reply -->\n\n[Back to this post](https://bvrvl.com/smiles/#${post.id})`;
     const query = new URLSearchParams({ title: title.value, body: body.value });
     if (form.action.length + query.toString().length > 7500) {
       event.preventDefault();

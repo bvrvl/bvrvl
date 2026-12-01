@@ -9,5 +9,5 @@ When the user sends a link, image, video or text and asks to add it to Smiles / 
 - Import with `node scripts/smiles.mjs add`. Keep original source attribution separate from Saurabh's `--note`. Save readable text and supplied attachments locally so the reader does not need to return to social media. Do not invent unavailable source content.
 - Validate with `node scripts/smiles.mjs validate` and inspect the diff. Run importer tests when changing the importer, and browser checks when changing the UI.
 - Publish with `node scripts/smiles.mjs publish`. This stages only feed data and its referenced media, commits and pushes to `main`. The user's request to add a post authorizes this normal publication flow. Preserve unrelated work. Resolve divergence before pushing; do not force-push.
-- Verify `https://www.bvrvl.com/smiles/posts.json` contains the new post ID before reporting it live. A successful Git push alone does not confirm deployment. If deployment is blocked, report the concrete blocker.
+- Verify `https://bvrvl.com/smiles/posts.json` contains the new post ID before reporting it live. A successful Git push alone does not confirm deployment. If deployment is blocked, report the concrete blocker.
 - The feed and its GitHub replies are public. Do not put secrets into posts or browser code. Replies use GitHub issues; no browser token is needed.

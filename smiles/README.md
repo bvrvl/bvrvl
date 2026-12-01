@@ -1,6 +1,6 @@
 # Aayushmasmiles
 
-A finite, handpicked feed at **https://www.bvrvl.com/smiles/**. It uses the existing site's styles, works on static hosting, and needs no build or package installation. Node 22+ is needed only for the publishing helper. No X scripts, algorithmic feed, likes or reposts are loaded.
+A finite, handpicked feed at **https://bvrvl.com/smiles/**. It uses the existing site's styles, works on static hosting, and needs no build or package installation. Node 22+ is needed only for the publishing helper. No X scripts, algorithmic feed, likes or reposts are loaded.
 
 ## Send a post in this Codex chat
 
@@ -52,4 +52,4 @@ The page and its content are public, including replies and media; `noindex` only
 
 ## Deployment
 
-The page is a folder containing `index.html`, so `/smiles/` works with standard static hosting. Publication uses the site's existing deployment from GitHub `main`; the workflow added here validates the feed and importer, rather than replacing hosting configuration. Confirm the hosting provider is still connected to this branch if a push does not appear online. The first verified live publication is recorded in the task's completion message.
+The page is a folder containing `index.html`, so `/smiles/` works with standard static hosting. Publication uses the site's existing Cloudflare Pages deployment from GitHub `main`; the workflow added here validates the feed and importer, rather than replacing hosting configuration. Use `bvrvl.com`: at initial publication, `www.bvrvl.com` served an older deployment. Confirm the hosting provider is still connected to this branch if a push does not appear online. The first verified live publication is recorded in the task's completion message.
