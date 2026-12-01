@@ -5,6 +5,7 @@ import { mkdtemp, mkdir, copyFile, writeFile, readFile, rm } from 'node:fs/promi
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 
 test('tweet links lose tracking parameters and use the canonical host', () => {
   assert.equal(canonicalURL('https://twitter.com/ayu/status/123?a=tracking&s=20'), 'https://x.com/ayu/status/123');
@@ -55,4 +56,15 @@ test('CLI saves local attachments, rejects duplicates, and preserves the feed on
   assert.equal(await readFile(feed, 'utf8'), saved);
   assert.equal(run('add', '--url', 'javascript:alert(1)', '--text', 'Unsafe').status, 1);
   assert.equal(await readFile(feed, 'utf8'), saved);
+  const importer = await import(pathToFileURL(script).href);
+  const update = { id: post.id, replaceId: post.id, url: post.source.url, text: 'Updated from the phone', submissionIssue: 42, media: [image], alt: ['A tiny test picture'] };
+  await importer.add(update);
+  const updated = JSON.parse(await readFile(feed, 'utf8'));
+  assert.equal(updated.posts.length, 1);
+  assert.equal(updated.posts[0].id, post.id);
+  assert.equal(updated.posts[0].addedAt, post.addedAt);
+  assert.equal(updated.posts[0].submissionIssue, 42);
+  assert.equal(updated.posts[0].text, 'Updated from the phone');
+  await importer.add(update);
+  assert.deepEqual(JSON.parse(await readFile(feed, 'utf8')), updated);
 });

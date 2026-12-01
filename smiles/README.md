@@ -2,6 +2,18 @@
 
 A finite, handpicked feed at **https://bvrvl.com/smiles/**. It uses the existing site's styles, works on static hosting, and needs no build or package installation. Node 22+ is needed only for the publishing helper. No X scripts, algorithmic feed, likes or reposts are loaded.
 
+## Post from your phone, even with your Mac off
+
+Bookmark [Post to Smiles](https://github.com/bvrvl/bvrvl/issues/new?template=smiles-post.yml) in your phone browser and sign in to GitHub as **bvrvl**. No app installation, new secret, or running computer is needed.
+
+Fill in a link, text, or an attachment and submit. Optional fields let you add attribution and a personal note. Tweets import their text when X makes it available; if a tweet cannot be read, edit the submission to supply its text or a screenshot. Use the attachment button inside the Attachments field to upload images/videos. GitHub's browser version supports these forms; use the browser if the mobile app does not show the form.
+
+The **Publish a Smiles post** workflow runs on GitHub's hosted servers, copies attachments into the repository, validates the post, and commits to `main`. Cloudflare Pages publishes the commit. The workflow checks the live feed before closing the submission issue. Edits to that issue update the same post and preserve its replies and original position in the feed. The first submission of an already-saved source adopts that existing post instead of duplicating it.
+
+Only issues authored by `bvrvl`, with titles starting **[Smiles post]**, and changes made by `bvrvl` can publish. Other issues, including Aayushma's replies, cannot publish posts. Submitted content is public. A GitHub Actions failure leaves the issue available for correction; edit it to retry, or use Actions → Publish a Smiles post → Run workflow with its issue number. Closed submission issues can still be edited to update a post. Removing an issue does not remove its published post.
+
+Supports up to four JPG, PNG, GIF, WebP, AVIF, MP4 or WebM attachments, 25 MB each and 50 MB combined. Convert HEIC images to JPG before uploading. Formatting and import are automatic; this workflow does not use an AI service to invent captions or summarize articles.
+
 ## Send a post in this Codex chat
 
 Send a link or attach a picture/video and say **“Add this to Smiles”**. Add a caption or your own note if you like. Codex should:
@@ -10,7 +22,7 @@ Send a link or attach a picture/video and say **“Add this to Smiles”**. Add 
 2. Run `node scripts/smiles.mjs validate` and inspect the change.
 3. Run `node scripts/smiles.mjs publish` to commit only the feed and its attachments and push to `main`. This is authorized when the user asks to add a post. Check the live feed contains the new ID before claiming it is live.
 
-This is an assisted pipeline in this repository/chat, not an inbox monitored while Codex is closed. Nothing runs until you send a request.
+This chat's assisted pipeline runs on its connected computer. The phone submission workflow above runs independently of Codex and your Mac.
 
 ## Commands
 

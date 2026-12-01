@@ -1,9 +1,9 @@
 name: Check Smiles posts
 on:
   push:
-    paths: ['smiles/**', 'scripts/smiles.mjs', 'tests/smiles.test.mjs', '.github/workflows/smiles.yml']
+    paths: ['smiles/**', 'scripts/smiles*.mjs', 'tests/smiles*.test.mjs', '.github/workflows/smiles*.yml', '.github/ISSUE_TEMPLATE/smiles-post.yml']
   pull_request:
-    paths: ['smiles/**', 'scripts/smiles.mjs', 'tests/smiles.test.mjs', '.github/workflows/smiles.yml']
+    paths: ['smiles/**', 'scripts/smiles*.mjs', 'tests/smiles*.test.mjs', '.github/workflows/smiles*.yml', '.github/ISSUE_TEMPLATE/smiles-post.yml']
 permissions:
   contents: read
 jobs:
@@ -15,5 +15,5 @@ jobs:
         with:
           node-version: '22'
       - run: node --check smiles/smiles.js
-      - run: node --test tests/smiles.test.mjs
+      - run: node --test tests/smiles*.test.mjs
       - run: node scripts/smiles.mjs validate

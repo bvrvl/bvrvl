@@ -97,8 +97,10 @@ async function publish() {
   console.log('Pushed to GitHub. Check deployment at https://bvrvl.com/smiles/');
 }
 
-async function add(values) {
+export async function add(values) {
   const feed = await readFeed();
+  const previous = values.replaceId ? feed.posts.find(post => post.id === values.replaceId) : undefined;
+  if (values.replaceId && !previous) throw new Error('The post to update no longer exists.');
   const url = values.url ? canonicalURL(values.url) : '';
   const tweet = url.match(/^https:\/\/x\.com\/([\w]+)\/status\/(\d+)$/);
   const mediaFiles = values.media || [];
@@ -107,8 +109,9 @@ async function add(values) {
   const category = values.category || (tweet ? 'tweet' : mediaFiles.length ? 'media' : 'link');
   if (!kinds.includes(category)) throw new Error(`Choose a category: ${kinds.join(', ')}.`);
   const id = values.id || (tweet ? `tweet-${tweet[2]}` : `post-${Date.now()}-${createHash('sha256').update(url + (values.text || '')).digest('hex').slice(0, 6)}`);
-  if (feed.posts.some(post => post.id === id || (url && post.source.url === url))) throw new Error('This item is already saved. Edit smiles/posts.json to update it.');
-  const post = { id, category, addedAt: new Date().toISOString(), text: values.text || '', note: values.note || '', source: { name: values.author || (tweet ? tweet[1] : 'Saurabh'), handle: values.handle || (tweet ? `@${tweet[1]}` : ''), url }, media: [] };
+  if (feed.posts.some(post => post !== previous && (post.id === id || (url && post.source.url === url)))) throw new Error('This item is already saved. Edit smiles/posts.json to update it.');
+  const post = { id, category, addedAt: previous?.addedAt || new Date().toISOString(), text: values.text || '', note: values.note || '', source: { name: values.author || (tweet ? tweet[1] : 'Saurabh'), handle: values.handle || (tweet ? `@${tweet[1]}` : ''), url }, media: [] };
+  if (values.submissionIssue) post.submissionIssue = values.submissionIssue;
   if (tweet && !values.text && !mediaFiles.length) {
     const endpoint = new URL('https://publish.twitter.com/oembed');
     endpoint.search = new URLSearchParams({ url, omit_script: 'true', hide_thread: 'true' }).toString();
@@ -134,7 +137,8 @@ async function add(values) {
     post.media.push({ type: formats.get(ext), src: `/smiles/media/${filename}`, alt: alts[index] });
     copies.push({ source, destination });
   }
-  feed.posts.unshift(post);
+  if (previous) feed.posts[feed.posts.indexOf(previous)] = post;
+  else feed.posts.unshift(post);
   validateFeed(feed);
   for (const { source, destination } of copies) { await mkdir(path.dirname(destination), { recursive: true }); await copyFile(source, destination); }
   const temporary = `${feedPath}.tmp`;
@@ -142,6 +146,7 @@ async function add(values) {
   await rename(temporary, feedPath);
   console.log(`Saved ${post.id}. Preview at /smiles/#${post.id}`);
   if (values.publish) await publish();
+  return post;
 }
 
 async function main() {

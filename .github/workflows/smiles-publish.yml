@@ -1,0 +1,42 @@
+name: Publish a Smiles post
+on:
+  issues:
+    types: [opened, edited, reopened]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: Smiles submission issue number to retry
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: >-
+      github.repository == 'bvrvl/bvrvl' && github.actor == 'bvrvl' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.user.login == 'bvrvl' && startsWith(github.event.issue.title, '[Smiles post]')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check the importers
+        run: node --test tests/smiles*.test.mjs
+      - name: Configure commit identity
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Import, commit, and verify publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUBMISSION_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+        run: node scripts/smiles-cloud.mjs

@@ -1,0 +1,33 @@
+name: Post to Smiles
+description: Send a link, picture or video to Aayushmasmiles. Publishing is restricted to bvrvl.
+title: "[Smiles post] "
+body:
+  - type: markdown
+    attributes:
+      value: "Submit to publish. Edit the issue to update the post or retry a failed import. Everything submitted here is public."
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Optional. Tweet links import their text automatically when available.
+      placeholder: https://x.com/someone/status/123
+  - type: textarea
+    id: text
+    attributes:
+      label: Text
+      description: Optional caption, quoted text or your summary of a link.
+  - type: textarea
+    id: attachments
+    attributes:
+      label: Attachments
+      description: Upload pictures or videos here using the attachment button. Up to 4 files, 25 MB each. Describe images using the image's alt text.
+  - type: input
+    id: author
+    attributes:
+      label: Original author
+      description: Optional attribution. For tweets, the author is detected from the link.
+  - type: textarea
+    id: note
+    attributes:
+      label: Your note
+      description: Optional personal note from Saurabh.
