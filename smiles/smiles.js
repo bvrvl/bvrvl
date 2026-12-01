@@ -74,7 +74,7 @@ function makeReplies(post) {
   section.hidden = true;
   section.setAttribute('aria-label', 'Replies');
   const heading = element('h2', 'reply-heading', 'Replies');
-  const help = element('p', 'reply-help', 'Public replies, posted via your GitHub account.');
+  const help = element('p', 'reply-help', 'replies posted via Github');
   const list = element('div', 'reply-list');
   const status = element('p', 'reply-status');
   status.setAttribute('role', 'status');
