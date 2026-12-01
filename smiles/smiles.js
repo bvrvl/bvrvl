@@ -1,9 +1,7 @@
 const repository = 'bvrvl/bvrvl';
 const api = `https://api.github.com/repos/${repository}`;
-const categories = { tweet: 'tweet', media: 'picture / video', gossip: 'gossip', link: 'elsewhere' };
 const feed = document.querySelector('#feed');
 let posts = [];
-let activeFilter = 'all';
 let issueCache;
 
 function element(tag, className, text) {
@@ -75,8 +73,8 @@ function makeReplies(post) {
   section.id = `replies-${post.id}`;
   section.hidden = true;
   section.setAttribute('aria-label', 'Replies');
-  const heading = element('h3', 'reply-heading', 'A note back');
-  const help = element('p', 'reply-help', 'Anything to add? Finish posting on GitHub with your account. Replies are public and appear here after you refresh.');
+  const heading = element('h2', 'reply-heading', 'Replies');
+  const help = element('p', 'reply-help', 'Public replies, posted via your GitHub account.');
   const list = element('div', 'reply-list');
   const status = element('p', 'reply-status');
   status.setAttribute('role', 'status');
@@ -85,12 +83,12 @@ function makeReplies(post) {
   form.method = 'get';
   form.target = '_blank';
   form.rel = 'noopener noreferrer';
-  const label = element('label', '', 'Your reply');
+  const label = element('label', 'visually-hidden', 'Your reply');
   const textarea = element('textarea');
   textarea.id = `draft-${post.id}`;
   textarea.required = true;
   textarea.maxLength = 2000;
-  textarea.placeholder = 'Your thoughts, if you feel like it…';
+  textarea.placeholder = 'Write a reply…';
   label.htmlFor = textarea.id;
   textarea.value = storageGet(textarea.id) || '';
   textarea.addEventListener('input', () => storageSet(textarea.id, textarea.value));
@@ -117,10 +115,10 @@ function makeReplies(post) {
       status.textContent = 'This reply is a little long to send to GitHub. Please shorten it before continuing.';
       return;
     }
-    status.textContent = 'Finish with “Create” on GitHub, then return here and refresh replies. Your draft stays here until you clear it.';
+    status.textContent = 'Finish with “Create” on GitHub, then refresh replies here.';
   });
   async function loadReplies(force = false) {
-    status.textContent = 'Checking for notes…';
+    status.textContent = 'Loading replies…';
     refresh.disabled = true;
     try {
       if (force || !issueCache) issueCache = getPages('issues?state=all&sort=created&direction=desc').catch(error => { issueCache = null; throw error; });
@@ -132,7 +130,7 @@ function makeReplies(post) {
         list.append(replyItem(issue.user?.login || 'reader', text, issue.html_url, issue.created_at));
         for (const comment of comments) list.append(replyItem(comment.user?.login || 'reader', comment.body || '', comment.html_url, comment.created_at));
       }
-      status.textContent = issues.length ? 'All notes are up to date.' : 'No notes yet. No obligation, either.';
+      status.textContent = issues.length ? '' : 'No replies yet.';
     } catch {
       status.replaceChildren(document.createTextNode('Couldn’t load replies just now. '), externalLink('Read them on GitHub', `https://github.com/${repository}/issues?q=${encodeURIComponent(`in:title [smiles:${post.id}]`)}`));
     } finally { refresh.disabled = false; }
@@ -151,8 +149,14 @@ function renderPost(post) {
   const avatar = element('span', 'avatar', name[0].toLowerCase() + '.');
   avatar.setAttribute('aria-hidden', 'true');
   const byline = element('div', 'post-byline');
-  byline.append(element('strong', '', name), element('span', '', source.handle || 'handpicked for you'));
-  top.append(avatar, byline, element('span', 'post-category', categories[post.category]));
+  byline.append(element('strong', '', name));
+  if (source.handle) byline.append(element('span', '', source.handle));
+  const permalink = element('a', 'post-date');
+  permalink.href = `#${post.id}`;
+  const time = element('time', '', dateLabel(source.publishedAt || post.addedAt));
+  time.dateTime = source.publishedAt || post.addedAt;
+  permalink.append(time);
+  top.append(avatar, byline, permalink);
   const content = element('div', 'post-content-body');
   if (post.text) content.append(element('p', 'post-text', post.text));
   for (const media of post.media || []) {
@@ -180,17 +184,7 @@ function renderPost(post) {
     preview.append(element('span', '', new URL(source.url).hostname), element('strong', '', 'A little something saved for you'));
     content.append(preview);
   }
-  if (post.note) {
-    const note = element('p', 'post-note');
-    note.append(element('span', 'note-label', 'Saurabh’s note'), document.createTextNode(post.note));
-    content.append(note);
-  }
-  const metadata = element('div', 'post-meta-row');
-  const time = element('time', '', source.publishedAt ? dateLabel(source.publishedAt) : `Saved ${dateLabel(post.addedAt)}`);
-  time.dateTime = source.publishedAt || post.addedAt;
-  metadata.append(time);
-  if (webURL(source.url)) metadata.append(document.createTextNode('·'), externalLink(post.category === 'tweet' ? 'Original on X' : 'Original source', source.url));
-  content.append(metadata);
+  if (post.note) content.append(element('p', 'post-note', post.note));
   const { section, loadReplies } = makeReplies(post);
   const actions = element('div', 'post-actions');
   const toggle = element('button', 'reply-toggle');
@@ -212,24 +206,18 @@ function renderPost(post) {
     toggleText.textContent = section.hidden ? 'Reply' : 'Close replies';
     if (!section.hidden) loadReplies();
   });
-  const permalink = element('a', 'post-permalink', 'Permalink');
-  permalink.href = `#${post.id}`;
-  actions.append(toggle, permalink);
+  actions.append(toggle);
+  if (webURL(source.url)) actions.append(externalLink('Original', source.url, 'post-source'));
   content.append(actions, section);
   article.append(top, content);
   return article;
 }
 
 function renderFeed() {
-  const visible = posts.filter(post => activeFilter === 'all' || post.category === activeFilter);
-  feed.replaceChildren(...visible.map(renderPost));
-  if (!visible.length) feed.append(element('p', 'feed-message', posts.length ? 'Nothing in this little pile yet. Check Everything for the latest.' : 'The first good bit is on its way.'));
+  feed.replaceChildren(...posts.map(renderPost));
+  if (!posts.length) feed.append(element('p', 'feed-message', 'Something good will be here soon.'));
   feed.setAttribute('aria-busy', 'false');
-  document.querySelector('#post-count').textContent = `${visible.length} ${visible.length === 1 ? 'good bit' : 'good bits'}`;
-  for (const button of document.querySelectorAll('[data-filter]')) button.setAttribute('aria-pressed', String(button.dataset.filter === activeFilter));
 }
-
-document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { activeFilter = button.dataset.filter; renderFeed(); }));
 
 async function loadFeed() {
   feed.setAttribute('aria-busy', 'true');
