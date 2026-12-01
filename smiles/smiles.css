@@ -1,0 +1,90 @@
+.smiles-page { --content-width: 39rem; --rail-width: 13rem; }
+.smiles-page textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.smiles-wordmark { font-family: var(--font-body); font-style: italic; font-size: 2rem; color: var(--ink) !important; margin-bottom: 2rem; }
+.smiles-sidebar { min-height: 75vh; padding-right: 2rem; font-size: .82rem; }
+.smiles-sidebar nav a { min-height: 2.5rem; gap: .65rem; }
+.smiles-sidebar nav a span { font-family: var(--font-body); font-size: 1.3rem; color: var(--accent); }
+.sidebar-letter { border-top: 1px solid var(--rule); padding-top: 1.6rem; margin-top: 3.3rem; }
+.eyebrow { font-family: var(--font-sans); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); }
+.sidebar-letter > p:not(.eyebrow) { font-family: var(--font-body); font-size: 1.02rem; line-height: 1.65; }
+.sidebar-letter .letter-signature { font-style: italic; color: var(--ink-soft); }
+.sidebar-footnote { margin-top: 4rem; color: var(--ink-faint); font-size: .72rem; line-height: 1.65; }
+.smiles-header { padding-bottom: 2.6rem; }
+.header-kicker { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-sans); font-size: .7rem; letter-spacing: .13em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 2.2rem; }
+.smile-stamp { font-family: var(--font-body); color: var(--accent); font-size: 2.2rem; line-height: 1; }
+.smiles-header h1 { font-size: clamp(2.5rem, 5.1vw, 3.8rem); font-weight: 500; letter-spacing: -.06em; white-space: nowrap; overflow-wrap: normal; margin-bottom: 1.1rem; }
+.smiles-header h1 > span:first-child { font-style: italic; color: var(--accent); }
+.title-period { color: var(--accent); }
+.smiles-dedication { font-size: 1.15rem; font-style: italic; margin-bottom: .85rem; }
+.smiles-intro { max-width: 35rem; color: var(--ink-soft); font-size: .95rem; line-height: 1.75; }
+.curator { margin-top: 1.6rem; display: flex; align-items: center; gap: .75rem; font-family: var(--font-sans); font-size: .73rem; line-height: 1.65; }
+.curator a { color: var(--ink); }
+.avatar { flex: 0 0 auto; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--paper-soft); color: var(--ink-soft); font-family: var(--font-body); font-size: 1.1rem; font-style: italic; border: 1px solid var(--rule); }
+.curator-avatar { background: transparent; }
+.muted { color: var(--ink-soft); }
+.feed-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0 .8rem; border-top: 1px solid var(--rule-strong); }
+.feed-heading h2 { margin: 0; font-size: 1.3rem; font-weight: 500; }
+.feed-heading > span { font-family: var(--font-mono); font-size: .68rem; color: var(--ink-soft); }
+.feed-filters { display: flex; gap: 1.2rem; overflow-x: auto; border-bottom: 1px solid var(--rule); scrollbar-width: thin; }
+.feed-filters button { padding: .65rem 0 .8rem; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--ink-soft); font-family: var(--font-sans); font-size: .75rem; white-space: nowrap; cursor: pointer; }
+.feed-filters button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 650; }
+.feed-filters button:hover { color: var(--accent); }
+.feed-post { padding: 1.7rem 0 1.4rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 1rem; }
+.post-top { display: flex; align-items: center; gap: .7rem; margin-bottom: .9rem; }
+.post-byline { flex: 1; min-width: 0; font-family: var(--font-sans); font-size: .78rem; line-height: 1.5; }
+.post-byline strong { display: block; color: var(--ink); }
+.post-byline span { color: var(--ink-soft); }
+.post-category { font-family: var(--font-mono); font-size: .65rem; color: var(--ink-soft); border: 1px solid var(--rule); border-radius: 3px; padding: .12rem .45rem; }
+.post-content-body { margin-left: 2.95rem; }
+.post-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.08rem; line-height: 1.65; margin-bottom: 1rem; }
+.post-note { margin: 1rem 0; padding-left: .85rem; border-left: 2px solid var(--rule-strong); font-size: .9rem; color: var(--ink-soft); }
+.post-note .note-label { display: block; font-family: var(--font-sans); font-size: .68rem; margin-bottom: .2rem; }
+.saved-source { display: block; padding: 1rem; border: 1px solid var(--rule); border-radius: 4px; text-decoration: none; overflow-wrap: anywhere; }
+.saved-source span { display: block; font-family: var(--font-sans); font-size: .75rem; color: var(--ink-soft); }
+.saved-source strong { font-weight: 500; }
+.post-media { margin: .8rem 0; }
+.post-media img, .post-media video { width: 100%; max-height: 35rem; object-fit: contain; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper-soft); display: block; }
+.post-media figcaption { text-align: left; font-size: .7rem; }
+.post-meta-row { display: flex; flex-wrap: wrap; gap: .4rem .7rem; align-items: center; color: var(--ink-soft); font-family: var(--font-sans); font-size: .68rem; margin: 1rem 0 .6rem; }
+.post-meta-row a { color: var(--ink-soft); }
+.post-actions { display: flex; justify-content: space-between; align-items: center; }
+.reply-toggle { display: inline-flex; gap: .45rem; align-items: center; min-height: 2.5rem; padding: .4rem 0; background: none; border: 0; color: var(--accent); font-family: var(--font-sans); font-size: .78rem; cursor: pointer; }
+.reply-toggle svg { width: 1rem; height: 1rem; }
+.post-permalink { font-family: var(--font-sans); font-size: .68rem; color: var(--ink-faint); text-decoration: none; }
+.replies { border-top: 1px dashed var(--rule); margin-top: .5rem; padding-top: 1.2rem; }
+.replies[hidden] { display: none; }
+.reply-heading { margin: 0 0 .5rem; font-size: 1.1rem; font-weight: 500; }
+.reply-help, .reply-status, .reply-date { font-family: var(--font-sans); font-size: .72rem; color: var(--ink-soft); }
+.reply-list { margin: 1rem 0; }
+.reply-item { border-left: 2px solid var(--rule); padding: .2rem 0 .2rem .8rem; margin-bottom: 1rem; }
+.reply-author { font-family: var(--font-sans); font-size: .75rem; font-weight: 650; }
+.reply-body { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; margin: .3rem 0; }
+.reply-form label { display: block; font-family: var(--font-sans); font-size: .75rem; margin-bottom: .4rem; }
+.reply-form textarea { display: block; width: 100%; min-height: 6rem; resize: vertical; font: inherit; font-size: .9rem; line-height: 1.6; padding: .75rem; border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--paper); color: var(--ink); }
+.reply-controls { display: flex; gap: 1rem; align-items: center; justify-content: space-between; margin-top: .7rem; }
+.reply-submit { padding: .55rem 1rem; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent); color: var(--paper); font-family: var(--font-sans); font-size: .75rem; cursor: pointer; }
+.reply-refresh { border: 0; padding: .5rem 0; background: none; color: var(--accent); font-family: var(--font-sans); font-size: .75rem; cursor: pointer; }
+.reply-status { margin-top: .6rem; }
+.feed-message { padding: 2.5rem 0; color: var(--ink-soft); }
+.feed-message button { color: var(--accent); background: none; border: 0; cursor: pointer; text-decoration: underline; }
+.smiles-footer { text-align: center; padding: 3rem 0 1rem; }
+.smiles-footer > span { display: block; color: var(--accent); font-size: 1.7rem; margin-bottom: .6rem; }
+.smiles-footer p { font-size: .9rem; line-height: 1.8; }
+.smiles-footer > a { font-family: var(--font-sans); font-size: .72rem; }
+@media (max-width: 920px) {
+  .smiles-sidebar { min-height: 0; }
+  .smiles-wordmark { margin-bottom: .8rem; }
+  .smiles-sidebar nav ul { display: flex; gap: 1rem; }
+  .sidebar-letter { margin-top: 1.5rem; }
+  .sidebar-footnote { margin-top: 1.5rem; }
+}
+@media (max-width: 620px) {
+  .smiles-header { padding-top: 2.8rem; padding-bottom: 1.8rem; }
+  .header-kicker { margin-bottom: 1.5rem; }
+  .smiles-header h1 { font-size: clamp(2.1rem, 9.3vw, 3.4rem); }
+  .smiles-dedication { font-size: 1.02rem; }
+  .post-content-body { margin-left: 0; }
+  .feed-filters { gap: 1rem; }
+  .post-top { margin-bottom: 1rem; }
+  .reply-controls { flex-wrap: wrap; }
+}

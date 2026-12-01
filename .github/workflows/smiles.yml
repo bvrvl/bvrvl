@@ -1,0 +1,19 @@
+name: Check Smiles posts
+on:
+  push:
+    paths: ['smiles/**', 'scripts/smiles.mjs', 'tests/smiles.test.mjs', '.github/workflows/smiles.yml']
+  pull_request:
+    paths: ['smiles/**', 'scripts/smiles.mjs', 'tests/smiles.test.mjs', '.github/workflows/smiles.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check smiles/smiles.js
+      - run: node --test tests/smiles.test.mjs
+      - run: node scripts/smiles.mjs validate
