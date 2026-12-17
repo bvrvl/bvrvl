@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L4/L5 stability simulation</title>
+<style>
+  body { max-width: 1000px; margin: 35px auto; padding: 0 18px; font: 17px Georgia, serif; background: #f8f5ed; color: #252622; }
+  h1 { font-size: 30px; margin-bottom: 8px; }
+  h2 { font-size: 19px; margin: 12px 0 6px; }
+  p { line-height: 1.5; }
+  input, button, select { font: inherit; font-size: 16px; padding: 6px; }
+  input { width: 105px; }
+  button { cursor: pointer; }
+  form { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 18px 0; }
+  .plots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  canvas { width: 100%; height: auto; border: 1px solid #c5c3ba; background: #fffdf7; }
+  .small { font-size: 14px; color: #50534b; }
+  #result { border-top: 1px solid #c5c3ba; border-bottom: 1px solid #c5c3ba; padding: 12px 0; }
+  @media (max-width: 760px) { .plots { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>Stability of L₄</h1>
+<p>Displace the test body slightly in the ξ direction and release it from rest in the rotating frame. Change the mass parameter μ to see whether it stays near L₄.</p>
+<form id="controls">
+  <label>μ = <input id="mu" type="number" min="0.000001" max="0.5" step="any" value="0.01215" required></label>
+  <button type="submit">Run simulation</button>
+  <button type="button" id="stable">Stable example</button>
+  <button type="button" id="unstable">Unstable example</button>
+</form>
+<p id="result" aria-live="polite"></p>
+<div class="plots">
+  <section><h2>Motion relative to L₄</h2><canvas id="orbit" width="500" height="420" role="img" aria-label="Trajectory relative to L4 in rotating coordinates"></canvas><div class="small">Both axes use the same distance scale; scales change between runs. Black dot: L₄. Orange dot: initial position.</div></section>
+  <section><h2>Distance from L₄ over time</h2><canvas id="distance" width="500" height="420" role="img" aria-label="Logarithmic plot of the distance from L4 versus time"></canvas><div class="small"><span style="color:#24675a">━</span> Nonlinear equations &nbsp; <span style="color:#9a5639">┄</span> Linearized equations. Logarithmic distance axis.</div></section>
+</div>
+<script>
+const critical = (1 - Math.sqrt(23/27)) / 2;
+const h = 0.01, T = 200, eps = 1e-6, boundary = 0.05;
+
+// Pollard's nonlinear equations: state = [ξ, η, ξ̇, η̇].
+function nonlinear(q, mu) {
+  const [x, y, u, v] = q;
+  const r1 = Math.hypot(x + mu, y);
+  const r2 = Math.hypot(x - 1 + mu, y);
+  return [u, v,
+    2*v + x - (1-mu)*(x+mu)/r1**3 - mu*(x-1+mu)/r2**3,
+    -2*u + y - (1-mu)*y/r1**3 - mu*y/r2**3];
+}
+
+// Linearized equations around L4: state = [Δξ, Δη, Δξ̇, Δη̇].
+function linear(q, mu) {
+  const [x, y, u, v] = q;
+  const A = 3/4, B = 3*Math.sqrt(3)/4*(1-2*mu), C = 9/4;
+  return [u, v, 2*v+A*x+B*y, -2*u+B*x+C*y];
+}
+
+// Fourth-order Runge-Kutta(: advance one time step.)
+function rk4(q, f, mu) {
+  const add = (a,b,s) => a.map((v,i) => v+s*b[i]);
+  const k1 = f(q,mu);
+  const k2 = f(add(q,k1,h/2),mu);
+  const k3 = f(add(q,k2,h/2),mu);
+  const k4 = f(add(q,k3,h),mu);
+  return q.map((v,i) => v+h*(k1[i]+2*k2[i]+2*k3[i]+k4[i])/6);
+}
+
+function simulate(mu) {
+  const x0 = 0.5-mu, y0 = Math.sqrt(3)/2;
+  let q = [x0+eps,y0,0,0], l = [eps,0,0,0];
+  let data = [], peak = 0, stopped = false;
+  for(let j=0; j<=T/h; j++) {
+    const x = q[0]-x0, y = q[1]-y0;
+    const d = Math.hypot(x,y), dl = Math.hypot(l[0],l[1]);
+    peak = Math.max(peak,d);
+    stopped = d >= boundary;
+    if(j%5===0 || stopped || j===T/h) data.push({t:j*h,x,y,d,dl});
+    if(stopped || j===T/h) break;
+    q = rk4(q,nonlinear,mu);
+    l = rk4(l,linear,mu);
+  }
+  return {data,peak,stopped};
+}
+
+function line(ctx,x1,y1,x2,y2,color='#777') {
+  ctx.strokeStyle=color; ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+}
+function text(ctx,s,x,y,align='center') {
+  ctx.fillStyle='#333';ctx.textAlign=align;ctx.fillText(s,x,y);
+}
+function dot(ctx,x,y,color) {
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,4,0,2*Math.PI);ctx.fill();
+}
+function curve(ctx,data,X,Y,color,dashed=false) {
+  ctx.strokeStyle=color;ctx.lineWidth=1.7;ctx.setLineDash(dashed?[5,4]:[]);
+  ctx.beginPath();data.forEach((p,i)=>i?ctx.lineTo(X(p),Y(p)):ctx.moveTo(X(p),Y(p)));ctx.stroke();
+  ctx.setLineDash([]);ctx.lineWidth=1;
+}
+function plotOrbit(data) {
+  const c=document.getElementById('orbit'), ctx=c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height);ctx.font='13px Georgia';
+  const cx=255, cy=200, radius=155;
+  let extent=eps;for(const p of data)extent=Math.max(extent,Math.abs(p.x),Math.abs(p.y));extent*=1.12;
+  const X=x=>cx+x*radius/extent, Y=y=>cy-y*radius/extent;
+  for(const k of [-1,-.5,0,.5,1]) {
+    const v=k*extent;
+    line(ctx,X(v),cy-radius,X(v),cy+radius,k===0?'#8a8a80':'#e5e2da');
+    line(ctx,cx-radius,Y(v),cx+radius,Y(v),k===0?'#8a8a80':'#e5e2da');
+    text(ctx,v===0?'0':v.toExponential(1),X(v),cy+radius+19);
+    if(k!==0) text(ctx,v.toExponential(1),cx-radius-7,Y(v)+4,'right');
+  }
+  curve(ctx,data,p=>X(p.x),p=>Y(p.y),'#24675a');
+  dot(ctx,cx,cy,'#252622');dot(ctx,X(data[0].x),Y(data[0].y),'#ba693a');
+  text(ctx,'Δξ',cx,400);text(ctx,'Δη',22,24,'left');
+}
+function plotDistance(data) {
+  const c=document.getElementById('distance'),ctx=c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height);ctx.font='13px Georgia';
+  const left=62,right=480,top=22,bottom=360,end=data[data.length-1].t;
+  let lo=-6,hi=-6;
+  for(const p of data) for(const d of [p.d,p.dl]) {
+    const v=Math.log10(Math.max(d,1e-15));lo=Math.min(lo,v);hi=Math.max(hi,v);
+  }
+  lo=Math.floor(lo);hi=Math.max(lo+1,Math.ceil(hi));
+  const X=t=>left+(right-left)*t/end;
+  const Y=d=>bottom-(bottom-top)*(Math.log10(Math.max(d,1e-15))-lo)/(hi-lo);
+  for(let k=lo;k<=hi;k++) {
+    const y=Y(10**k);line(ctx,left,y,right,y,'#e5e2da');text(ctx,'1e'+k,left-7,y+4,'right');
+  }
+  for(let i=0;i<=4;i++) {const t=end*i/4,x=X(t);line(ctx,x,top,x,bottom,'#e5e2da');text(ctx,t.toFixed(1),x,bottom+19);}
+  line(ctx,left,top,left,bottom);line(ctx,left,bottom,right,bottom);
+  curve(ctx,data,p=>X(p.t),p=>Y(p.dl),'#9a5639',true);
+  curve(ctx,data,p=>X(p.t),p=>Y(p.d),'#24675a');
+  text(ctx,'Time t', (left+right)/2,405);text(ctx,'Distance',left,14,'left');
+}
+function run() {
+  const input=document.getElementById('mu'); if(!input.reportValidity())return;
+  const mu=Number(input.value), D=1-27*mu*(1-mu);
+  const {data,peak,stopped}=simulate(mu);
+  const prediction=Math.abs(D)<1e-10?'Critical boundary':D>0?'Linearly stable':'Linearly unstable';
+  document.getElementById('result').textContent=prediction+' | D = '+D.toFixed(6)+' | Maximum deviation: '+peak.toExponential(2)+' | '+(stopped?'Local boundary reached at ':'Simulated to ')+'t = '+data[data.length-1].t.toFixed(2);
+  plotOrbit(data);plotDistance(data);
+}
+document.getElementById('controls').addEventListener('submit',e=>{e.preventDefault();run();});
+document.getElementById('stable').onclick=()=>{document.getElementById('mu').value=0.01215;run();};
+document.getElementById('unstable').onclick=()=>{document.getElementById('mu').value=0.05;run();};
+run();
+</script>
+</body>
+</html>
