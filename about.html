@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="description" content="bvrvl blog" />
+  <meta name="description" content="Saurabh Baral · bvrvl" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="css/style.css">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -10,53 +10,45 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
   <title>About - bvrvl</title>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+  <script src="scripts/site.js" defer></script>
 </head>
 <body>
-  <div class="theme-switcher">
-      <button id="theme-toggle-button">Dark/Light Theme</button>
-  </div>
-  
-  <aside class="sidebar">
-    <a href="/index.html" class="sidebar-back-link">← Back to Main</a>
-  </aside>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="mark" href="index.html" aria-label="Saurabh Baral home">bvrvl</a>
+    <nav aria-label="Main">
+      <a href="index.html#writing">Writing</a>
+      <a href="projects.html">Projects</a>
+      <a href="log.html">Log</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+    <button id="theme" hidden aria-label="Switch color theme">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+    </button>
+  </header>
 
-  <main class="main-content">
-      <header class="site-header">
-        <div class="site-branding">
-          <h1>bvrvl</h1>
-          <p class="site-tagline">blog</p>
-        </div>
-        <div class="site-author">
-          <p class="author-name">Saurabh Baral</p>
-          <a id="author-email-link" class="author-email"></a>
-        </div>
-      </header>
-      
-      <div id="post-display-area">
-        <article>
+  <main id="main" class="reader">
+    <article>
             <h1>About Me</h1>
             <div class="post-content">
-                <img src="face.png" alt="My face" justify="left" style="width:225px; height:200px; display: block; margin: 0; border-radius:10%;">
+                <img loading="lazy" src="face.png" alt="Saurabh Baral" class="portrait">
                 <p style="margin-top: 1em;">My name is Saurabh Baral.</p>
-                <p> I write sometimes and I post them here.</p>
+                <p> I went to school in Kathmandu and studied computer science and mathematics in Brooklyn. I write sometimes and post the results here.</p>
                 <p> Currently watching <a href="https://www.notion.so/baral/Twilight-Zone-Episodes-to-Watch-25c51a8e547b807cbb25de33281eb9aa?source=copy_link" target="_blank">these episodes of The Twilight Zone</a></p>
                 <hr>
-                <h3>Contact</h3>
+                <h3 id="contact">Contact</h3>
                 <p>I am based in New York City. Feel free to say hello.</p>
-                <p>The best way to reach me is by email: <i>saurabh [at] bvrvl [dot] com</i><br>
-                    <a id="about-email-link" class="author-email"></a></p>
+                <p>The best way to reach me is by email at <a data-contact>saurabh [at] bvrvl [dot] com</a>.</p>
                 <p>My Twitter/X is <a href="https://x.com/bvzrl/">@bvzrl</a></p>
             </div>
         </article>
-      </div>
-      
-      <footer class="site-footer-main">
-        © <span id="current-year"></span> Saurabh Baral (bvrvl). All content licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/" rel="license" target="_blank">CC BY-SA 4.0</a>.
-      </footer>
   </main>
 
-  <script>
-    const body=document.body,themeToggleButton=document.getElementById("theme-toggle-button");function applyTheme(e){body.classList.toggle("dark-mode","dark"===e),themeToggleButton&&(themeToggleButton.textContent="dark"===e?"Light Theme":"Dark Theme")}function renderProtectedEmails(){const e="saurabh",t="bvrvl.com",n=e+"@"+t,o=document.getElementById("author-email-link");o&&!o.href&&(o.href="mailto:"+n,o.textContent=n);const l=document.getElementById("about-email-link");l&&!l.href&&(l.href="mailto:"+n,l.textContent=n)}themeToggleButton&&themeToggleButton.addEventListener("click",()=>{let e=body.classList.contains("dark-mode")?"light":"dark";applyTheme(e),localStorage.setItem("theme",e)}),function(){const e=localStorage.getItem("theme"),t=window.matchMedia("(prefers-color-scheme: dark)").matches;applyTheme(e||(t?"dark":"light")),document.getElementById("current-year").textContent=(new Date).getFullYear(),renderProtectedEmails()}();
-  </script>
+  <footer class="colophon">
+    <span>© <span id="current-year">2026</span> Saurabh Baral · <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+    <a href="https://github.com/bvrvl">GitHub ↗</a>
+    <a href="about.html#contact" data-contact>Contact</a>
+  </footer>
 </body>
 </html>

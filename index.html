@@ -2,113 +2,258 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="description" content="bvrvl blog" />
+  <meta name="description" content="Writing, software and films by Saurabh Baral. From Nepal, based in New York City." />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="css/style.css">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
-  <title>bvrvl</title>
+  <title>Saurabh Baral — bvrvl</title>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+  <script src="scripts/site.js" defer></script>
 </head>
 <body>
-  <div class="theme-switcher">
-      <button id="theme-toggle-button">Dark/Light Theme</button>
-  </div>
-  
-  <aside class="sidebar">
-    <ul>
-        <li><a href="/index.html" aria-current="page">Hello</a></li>
-        <li><a href="/about.html">About</a></li>
-        <li><a href="/log.html">Log</a></li>
-    </ul>
-    <h2>There Will Be an Eclipse in December</h2>
-    <ul>
-      <li><a href="/posts/there-will-be-an-eclipse-in-december/mercury.html">Chatper 1: Mercury</a></li>
-      <!-- <li><a href="/posts/there-will-be-an-eclipse-in-december/venus.html">Chatper 2: Venus</a></li> -->
-      <li><a href="/posts/there-will-be-an-eclipse-in-december/earth.html">Chatper 3: Earth</a></li>
-      <li><a href="/posts/there-will-be-an-eclipse-in-december/moon.html">Chatper 3.5: Moon</a></li>
-    </ul>
-    <h2>Blog</h2>
-    <ul>
-      <li><a href="/posts/queensboro.html">Ed Koch Queensboro Bridge</a></li>
-      <li><a href="/posts/structured-thought.html">Structured Thought Procrastination</a></li>
-      <li><a href="/posts/0.html">0,0,0,0</a></li>
-      <li><a href="/posts/all-roads-lead-to-koshi.html">All Roads Lead to Koshi</a></li>
-      <li><a href="/posts/smriti.html">Smriti: The Entire History of You</a></li>
-    </ul>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="mark" href="index.html" aria-label="Saurabh Baral home">bvrvl</a>
+    <nav aria-label="Main">
+      <a href="#writing">Writing</a>
+      <a href="projects.html">Projects</a>
+      <a href="log.html">Log</a>
+      <a href="about.html">About</a>
+    </nav>
+    <button id="theme" hidden aria-label="Switch color theme">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+    </button>
+  </header>
 
-    <h2>Poetry</h2>
-    <ul>
-      <li><a href="/posts/the-dance.html">The-Dance-Manuscript-2026</a></li>
-      <li><a href="/posts/pier-i.html">Pier-i</a></li>
-      <li><a href="/posts/insania.html">Insania Augusti extrema</a></li>
-      <li><a href="/posts/not-there.html">I am not there</a></li>
-      <li><a href="/posts/spring.html">It is now spring</a></li>
-        <li><a href="/posts/oblivion.html">Oblivion in Blue</a></li>
-        <li><a href="/posts/pink-blanket-of-white-hearts.html">Pink Blanket of White Hearts</a></li>
-        <li><a href="/posts/so-in-mania-c.html">so in mania C</a></li>
-        <li><a href="/posts/your-grace-is-all-i-know.html">Your grace is all I know</a></li>
-        <li><a href="/posts/angst.html">Angst</a></li>
-        <li><a href="/posts/kathmandu-musubi.html">Kathmandu/Musubi</a></li>
-        <li><a href="/posts/the-feelings-you-summoned.html">The feelings you summoned</a></li>
-        <li><a href="/posts/but-theres-not-enough-coffee.html">But there's not enough coffee in the world</a></li>
-        <li><a href="/posts/memphis.html">memphis</a></li>
-
-    </ul>
-    <h2>Films</h2>
-    <ul>
-        <li><a href="/twoeggs.html">2 Eggs on a Roll (Toasted)</a></li>
-
-    </ul>
-
-    <h2>Tools</h2>
-    <ul>
-      <li><a href="/watch.html">Watch</a></li>
-    </ul>
-  </aside>
-
-  <main class="main-content">
-      <header class="site-header">
-        <div class="site-branding">
-          <h1>bvrvl</h1>
-          <p class="site-tagline">blog</p>
+  <main id="main" class="home">
+    <section class="intro" aria-label="Introduction">
+      <div>
+        <h1>Saurabh <span>Baral</span></h1>
+        <p>I’m from Nepal and live in New York City. I write <a href="#writing">poems and essays</a>, build <a href="projects.html">software</a>, and once made a <a href="twoeggs.html">short film</a>.</p>
+        <div class="clocks" hidden>
+          <span data-zone="America/New_York"><i aria-hidden="true"></i>New York <time></time></span>
+          <span data-zone="Asia/Kathmandu"><i aria-hidden="true"></i>Kathmandu <time></time></span>
         </div>
-        <div class="site-author">
-          <p class="author-name">Saurabh Baral</p>
-          <a id="author-email-link" class="author-email"></a>
+      </div>
+      <a class="bridge" href="posts/queensboro.html">
+        <img class="ink" src="assets/images/queensboro/ink.webp" width="1080" height="491" alt="Read Ed Koch Queensboro Bridge" fetchpriority="high">
+        <span>Queensboro Bridge ↗</span>
+      </a>
+    </section>
+
+    <section id="writing" aria-labelledby="writing-title">
+      <div class="toolbar">
+        <h2 id="writing-title">Writing</h2>
+        <div class="filters" role="group" aria-label="Filter writing" hidden>
+          <button aria-pressed="true">All</button>
+          <button aria-pressed="false">Essays</button>
+          <button aria-pressed="false">Poetry</button>
+          <button aria-pressed="false">Fiction</button>
         </div>
-      </header>
-      
-      <div id="post-display-area">
-        <article>
-            <div class="post-content">
-                <h1>Hello</h1>
-                <p>Welcome to my website.</p>
-                <p>I sometimes want to share stuff but have long been unable to decide on a medium. This place is my solution to that.</p>
-                <p>I had previously promised to use a Studio Ghibli image on this page but I couldn't decide for months so I am ditching that idea.</p>
-                <p> You can head to the <a href="/about.html">About</a> page to know more about me.<br>Or you can view my timeline in the <a href="/log.html">log section</a>.<br>Or you can read one of my poems from the sidebar.</p>
-                <p><i>Saurabh Baral.</i></p>
-            </div>
-        </article>
+        <button hidden id="random" title="Read a random piece"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g transform="rotate(-14 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1"/></g></svg>Surprise me</button>
+        <button hidden id="find" aria-label="Search writing" aria-controls="query" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
       </div>
-      
-      <div id="buttondown-embed-wrapper">
-        <form action="https://buttondown.email/api/emails/embed-subscribe/bvrvl" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.email/bvrvl', 'popupwindow')" class="embeddable-buttondown-form">
-           <label for="bd-email">Subscribe to be pinged when I make a post:</label>
-           <input type="email" name="email" id="bd-email" placeholder="you@example.com" required>
-           <input type="hidden" value="1" name="embed">
-           <input type="submit" value="Subscribe" />
-        </form>
-      </div>
-      
-      <footer class="site-footer-main">
-        © <span id="current-year"></span> Saurabh Baral (bvrvl). All content licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/" rel="license" target="_blank">CC BY-SA 4.0</a>.
-      </footer>
+      <input hidden type="search" id="query" aria-label="Search by title or year" placeholder="Search by title or year…">
+      <p class="status" role="status"></p>
+      <ul class="entries">
+        <li>
+          <a href="posts/the-dance.html">
+            <span class="sketch ink s1" aria-hidden="true"></span>
+            <span class="title">The-Dance-Manuscript-2026</span>
+            <span class="genre">Poetry</span>
+            <time datetime="2026-11-20">Nov 20, 2026</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/pier-i.html">
+            <span class="sketch ink s2" aria-hidden="true"></span>
+            <span class="title">Pier-i</span>
+            <span class="genre">Poetry</span>
+            <time datetime="2026-10-15">Oct 15, 2026</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/insania.html">
+            <span class="sketch ink s3" aria-hidden="true"></span>
+            <span class="title">Insania Augusti extrema</span>
+            <span class="genre">Poetry</span>
+            <time datetime="2026-09-05">Sep 5, 2026</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/queensboro.html">
+            <span class="sketch ink s4" aria-hidden="true"></span>
+            <span class="title">Ed Koch Queensboro Bridge</span>
+            <span class="genre">Essay</span>
+            <time datetime="2026-08-23">Aug 23, 2026</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/not-there.html">
+            <span class="sketch ink s5" aria-hidden="true"></span>
+            <span class="title">I am not there</span>
+            <span class="genre">Poetry</span>
+            <time datetime="2026-07-16">Jul 16, 2026</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/structured-thought.html">
+            <span class="sketch ink s6" aria-hidden="true"></span>
+            <span class="title">Structured Thought</span>
+            <span class="genre">Essay</span>
+            <time datetime="2026-07-11">Jul 11, 2026</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/spring.html">
+            <span class="sketch ink s7" aria-hidden="true"></span>
+            <span class="title">It is now spring</span>
+            <span class="genre">Poetry</span>
+            <time datetime="2026-04-15">Apr 15, 2026</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/oblivion.html">
+            <span class="sketch ink s8" aria-hidden="true"></span>
+            <span class="title">Oblivion in Blue</span>
+            <span class="genre">Poetry</span>
+            <time datetime="2026-01-18">Jan 18, 2026</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/0.html">
+            <span class="sketch ink s10" aria-hidden="true"></span>
+            <span class="title">0,0,0,0</span>
+            <span class="genre">Essay</span>
+            <time datetime="2025-12-11">Dec 11, 2025</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/there-will-be-an-eclipse-in-december/mercury.html">
+            <span class="sketch ink s14" aria-hidden="true"></span>
+            <span class="title">There Will Be an Eclipse in December<small>Mercury · Earth · Moon</small></span>
+            <span class="genre">Fiction</span>
+            <time datetime="2025-08-25">Aug 25, 2025</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/all-roads-lead-to-koshi.html">
+            <span class="sketch ink s11" aria-hidden="true"></span>
+            <span class="title">All Roads Lead to Koshi</span>
+            <span class="genre">Essay</span>
+            <time datetime="2025-08-15">Aug 15, 2025</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/smriti.html">
+            <span class="sketch ink s9" aria-hidden="true"></span>
+            <span class="title">Smriti: The Entire History of You</span>
+            <span class="genre">Essay</span>
+            <time datetime="2025-08-08">Aug 8, 2025</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/pink-blanket-of-white-hearts.html">
+            <span class="sketch ink s12" aria-hidden="true"></span>
+            <span class="title">Pink Blanket of White Hearts</span>
+            <span class="genre">Poetry</span>
+            <time datetime="2025-07-07">Jul 7, 2025</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/so-in-mania-c.html">
+            <span class="sketch ink s3" aria-hidden="true"></span>
+            <span class="title">so in mania C</span>
+            <span class="genre">Poetry</span>
+            <time datetime="2025-07-06">Jul 6, 2025</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/your-grace-is-all-i-know.html">
+            <span class="sketch ink s7" aria-hidden="true"></span>
+            <span class="title">Your Grace is all I know</span>
+            <span class="genre">Poetry</span>
+            <time datetime="2025-04-16">Apr 16, 2025</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/angst.html">
+            <span class="sketch ink s6" aria-hidden="true"></span>
+            <span class="title">Angst</span>
+            <span class="genre">Poetry</span>
+            <time datetime="2025-01-30">Jan 30, 2025</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/memphis.html">
+            <span class="sketch ink s10" aria-hidden="true"></span>
+            <span class="title">memphis</span>
+            <span class="genre">Poetry</span>
+            <time datetime="2021-07-23">Jul 23, 2021</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/kathmandu-musubi.html">
+            <span class="sketch ink s16" aria-hidden="true"></span>
+            <span class="title">Kathmandu/Musubi</span>
+            <span class="genre">Poetry</span>
+            <time datetime="2021-05-11">May 11, 2021</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/but-theres-not-enough-coffee.html">
+            <span class="sketch ink s13" aria-hidden="true"></span>
+            <span class="title">But there's not enough coffee in the world</span>
+            <span class="genre">Poetry</span>
+            <time datetime="2021-03-25">Mar 25, 2021</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="posts/the-feelings-you-summoned.html">
+            <span class="sketch ink s8" aria-hidden="true"></span>
+            <span class="title">The feelings you summoned</span>
+            <span class="genre">Poetry</span>
+            <time datetime="2021-02-18">Feb 18, 2021</time>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <form class="newsletter" action="https://buttondown.email/api/emails/embed-subscribe/bvrvl" method="post" target="_blank" rel="noopener">
+      <label for="bd-email">Get new posts by email</label>
+      <input type="email" name="email" id="bd-email" placeholder="you@example.com" required autocomplete="email">
+      <input type="hidden" value="1" name="embed">
+      <button type="submit">Subscribe →</button>
+    </form>
   </main>
 
-  <script>
-    const body=document.body,themeToggleButton=document.getElementById("theme-toggle-button");function applyTheme(e){body.classList.toggle("dark-mode","dark"===e),themeToggleButton&&(themeToggleButton.textContent="dark"===e?"Light Theme":"Dark Theme")}function renderProtectedEmails(){const e="saurabh",t="bvrvl.com",n=e+"@"+t,o=document.getElementById("author-email-link");o&&!o.href&&(o.href="mailto:"+n,o.textContent=n);const l=document.getElementById("about-email-link");l&&!l.href&&(l.href="mailto:"+n,l.textContent=n)}themeToggleButton&&themeToggleButton.addEventListener("click",()=>{let e=body.classList.contains("dark-mode")?"light":"dark";applyTheme(e),localStorage.setItem("theme",e)}),function(){const e=localStorage.getItem("theme"),t=window.matchMedia("(prefers-color-scheme: dark)").matches;applyTheme(e||(t?"dark":"light")),document.getElementById("current-year").textContent=(new Date).getFullYear(),renderProtectedEmails()}();
-  </script>
+  <footer class="colophon">
+    <span>© <span id="current-year">2026</span> Saurabh Baral · <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+    <a href="https://github.com/bvrvl">GitHub ↗</a>
+    <a href="about.html#contact" data-contact>Contact</a>
+  </footer>
 </body>
 </html>

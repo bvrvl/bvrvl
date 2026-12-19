@@ -40,31 +40,26 @@
     .ujyalo { color: #ec4899; }
     .gatishil { color: #a855f7; }
   </style>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+  <script src="scripts/site.js" defer></script>
 </head>
-
 <body>
-  <div class="theme-switcher">
-    <button id="theme-toggle-button">Dark/Light Theme</button>
-  </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="mark" href="index.html" aria-label="Saurabh Baral home">bvrvl</a>
+    <nav aria-label="Main">
+      <a href="index.html#writing">Writing</a>
+      <a href="projects.html">Projects</a>
+      <a href="log.html">Log</a>
+      <a href="about.html">About</a>
+    </nav>
+    <button id="theme" hidden aria-label="Switch color theme">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+    </button>
+  </header>
 
-  <aside class="sidebar">
-    <a href="/index.html" class="sidebar-back-link">← Back to Main</a>
-  </aside>
-
-  <main class="main-content">
-    <header class="site-header">
-      <div class="site-branding">
-        <h1>bvrvl</h1>
-        <p class="site-tagline">blog</p>
-      </div>
-      <div class="site-author">
-        <p class="author-name">Saurabh Baral</p>
-        <a id="author-email-link" class="author-email"></a>
-      </div>
-    </header>
-
-    <div id="post-display-area">
-      <article>
+  <main id="main" class="reader">
+    <article>
         <div class="post-meta">
           <time datetime="2026-03-05">Jan 2026</time>
         </div>
@@ -178,49 +173,12 @@
           </p>
         </div>
       </article>
-    </div>
-
-    <footer class="site-footer-main">
-      © <span id="current-year"></span> Saurabh Baral (bvrvl).
-      All content licensed under
-      <a href="http://creativecommons.org/licenses/by-sa/4.0/" rel="license" target="_blank">
-        CC BY-SA 4.0
-      </a>.
-    </footer>
   </main>
 
-  <script>
-    const body = document.body;
-    const themeToggleButton = document.getElementById("theme-toggle-button");
-
-    function applyTheme(theme) {
-      body.classList.toggle("dark-mode", theme === "dark");
-      themeToggleButton.textContent =
-        theme === "dark" ? "Light Theme" : "Dark Theme";
-    }
-
-    function renderProtectedEmails() {
-      const email = "saurabh@bvrvl.com";
-      const link = document.getElementById("author-email-link");
-      if (!link.href) {
-        link.href = "mailto:" + email;
-        link.textContent = email;
-      }
-    }
-
-    themeToggleButton.addEventListener("click", () => {
-      const theme = body.classList.contains("dark-mode") ? "light" : "dark";
-      applyTheme(theme);
-      localStorage.setItem("theme", theme);
-    });
-
-    (() => {
-      const savedTheme = localStorage.getItem("theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
-      document.getElementById("current-year").textContent = new Date().getFullYear();
-      renderProtectedEmails();
-    })();
-  </script>
+  <footer class="colophon">
+    <span>© <span id="current-year">2026</span> Saurabh Baral · <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+    <a href="https://github.com/bvrvl">GitHub ↗</a>
+    <a href="about.html#contact" data-contact>Contact</a>
+  </footer>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="description" content="bvrvl blog" />
+  <meta name="description" content="Saurabh Baral · bvrvl" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="css/style.css">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -10,30 +10,26 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
   <title>Log - bvrvl</title>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}</script>
+  <script src="scripts/site.js" defer></script>
 </head>
 <body>
-  <div class="theme-switcher">
-      <button id="theme-toggle-button">Dark/Light Theme</button>
-  </div>
-  
-  <aside class="sidebar">
-    <a href="/index.html" class="sidebar-back-link">← Back to Main</a>
-  </aside>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="mark" href="index.html" aria-label="Saurabh Baral home">bvrvl</a>
+    <nav aria-label="Main">
+      <a href="index.html#writing">Writing</a>
+      <a href="projects.html">Projects</a>
+      <a href="log.html" aria-current="page">Log</a>
+      <a href="about.html">About</a>
+    </nav>
+    <button id="theme" hidden aria-label="Switch color theme">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+    </button>
+  </header>
 
-  <main class="main-content">
-      <header class="site-header">
-        <div class="site-branding">
-          <h1>bvrvl</h1>
-          <p class="site-tagline">blog</p>
-        </div>
-        <div class="site-author">
-          <p class="author-name">Saurabh Baral</p>
-          <a id="author-email-link" class="author-email"></a>
-        </div>
-      </header>
-      
-      <div id="post-display-area">
-        <article>
+  <main id="main" class="reader">
+    <article>
             <h1>Log</h1>
             <div class="post-content">
                 <!-- <p><i>I am not on Social Media. This is my timeline</i></p> -->
@@ -42,7 +38,7 @@
                   <p class="post-meta"><time datetime="2026-12-17">Dec 17, 2026</time></p>
                   <p>final day of my mathematics major. i printed out <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">OpenAI's proof of the extended Riemann hypothesis</a>.</p>
                   <div class="log-image-wrapper">
-                      <img src="assets/images/log/2026-12-17-riemann.webp" alt="Printed pages of OpenAI's paper on the extended Riemann hypothesis for Dedekind zeta functions">
+                      <img loading="lazy" src="assets/images/log/2026-12-17-riemann.webp" alt="Printed pages of OpenAI's paper on the extended Riemann hypothesis for Dedekind zeta functions">
                   </div>
                 </div>
                 <hr>
@@ -50,7 +46,7 @@
                   <p class="post-meta"><time datetime="2025-12-04">Dec 04, 2025</time></p>
                   <p>cool subway reflection pic</p>
                   <div class="log-image-wrapper">
-                      <img src="assets/images/log/mta.png">
+                      <img loading="lazy" src="assets/images/log/mta.png" alt="A reflection on the subway">
                   </div>
                 </div>
                 <hr>
@@ -58,7 +54,7 @@
                   <p class="post-meta"><time datetime="2025-12-04">Dec 04, 2025</time></p>
                   <p>i forgot to mention it here but I came back to nyc three months ago. <i>i love this city</i></p>
                   <div class="log-image-wrapper">
-                      <img src="assets/images/log/nyc.png">
+                      <img loading="lazy" src="assets/images/log/nyc.png" alt="New York City">
                   </div>
                 </div>
                 <hr>
@@ -66,7 +62,7 @@
                   <p class="post-meta"><time datetime="2025-08-11">Aug 11, 2025</time></p>
                   <p>Poetry: <i>from my solitude to yours.</i></p>
                   <div class="log-image-wrapper">
-                      <img src="assets/images/log/stood_up.png">
+                      <img loading="lazy" src="assets/images/log/stood_up.png" alt="From my solitude to yours">
                   </div>
                 </div>
                 <hr>
@@ -74,20 +70,17 @@
                     <p class="post-meta"><time datetime="2025-08-01">Aug 1, 2025</time></p>
                     <p>First Post. A midday in Birtamode, some months ago.</p>
                     <div class="log-image-wrapper">
-                        <img src="assets/images/log/btm_midday.png" alt="sun shines on a field and some houses">
+                        <img loading="lazy" src="assets/images/log/btm_midday.png" alt="sun shines on a field and some houses">
                     </div>
                 </div>
             </div>
         </article>
-      </div>
-      
-      <footer class="site-footer-main">
-        © <span id="current-year"></span> Saurabh Baral (bvrvl). All content licensed under <a href="http://creativecommons.org/licenses/by-sa/4.0/" rel="license" target="_blank">CC BY-SA 4.0</a>.
-      </footer>
   </main>
 
-  <script>
-    const body=document.body,themeToggleButton=document.getElementById("theme-toggle-button");function applyTheme(e){body.classList.toggle("dark-mode","dark"===e),themeToggleButton&&(themeToggleButton.textContent="dark"===e?"Light Theme":"Dark Theme")}function renderProtectedEmails(){const e="saurabh",t="bvrvl.com",n=e+"@"+t,o=document.getElementById("author-email-link");o&&!o.href&&(o.href="mailto:"+n,o.textContent=n);const l=document.getElementById("about-email-link");l&&!l.href&&(l.href="mailto:"+n,l.textContent=n)}themeToggleButton&&themeToggleButton.addEventListener("click",()=>{let e=body.classList.contains("dark-mode")?"light":"dark";applyTheme(e),localStorage.setItem("theme",e)}),function(){const e=localStorage.getItem("theme"),t=window.matchMedia("(prefers-color-scheme: dark)").matches;applyTheme(e||(t?"dark":"light")),document.getElementById("current-year").textContent=(new Date).getFullYear(),renderProtectedEmails()}();
-  </script>
+  <footer class="colophon">
+    <span>© <span id="current-year">2026</span> Saurabh Baral · <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+    <a href="https://github.com/bvrvl">GitHub ↗</a>
+    <a href="about.html#contact" data-contact>Contact</a>
+  </footer>
 </body>
 </html>
